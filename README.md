@@ -6,6 +6,10 @@ A single-player narrative exploration game about a lunar maintenance worker, a r
 
 ## Play for free
 
+**[Play The Listening Tide on iPhone](https://treyj333.github.io/space-based/)**
+
+Open the link in Safari. Tap **Begin journey**, then **Navigate** to pick a pier. You can also move with the left circle and swipe to look around. To install, use **Share → Add to Home Screen** and open it once online from the new icon before playing offline. Keep using the same icon or browser for your save.
+
 | Edition | How to play |
 | --- | --- |
 | [The Listening Tide · standalone ZIP](https://raw.githubusercontent.com/treyj333/space-based-releases/main/downloads/SPACE-BASED-0.3.8-Listening-Tide.zip) | Extract and open **The Listening Tide.html** in a desktop browser with WebGL 2. Works offline. |
