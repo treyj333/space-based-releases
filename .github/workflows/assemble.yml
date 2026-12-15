@@ -1,0 +1,25 @@
+name: Assemble Tidal Ward release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild from the original release and verify the game archive
+        run: |
+          curl -fLsS --retry 2 'https://github.com/treyj333/space-based-releases/releases/download/v0.3.7-playtest-20260922-city-homecoming/SPACE-BASED-0.3.7-Windows-x64-candidate.zip' -o city-homecoming.zip
+          python3 downloads/assemble.py
+          cp downloads/*Listening-Tide.zip .
+          sha256sum SPACE-BASED-0.3.8-*.zip > SHA256SUMS.txt
+      - name: Attach verified candidates to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view v0.3.8-listening-tide --json isDraft -q .isDraft)" = true
+          gh release upload v0.3.8-listening-tide SPACE-BASED-0.3.8-*.zip SHA256SUMS.txt
